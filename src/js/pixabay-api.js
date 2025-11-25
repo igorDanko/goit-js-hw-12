@@ -11,16 +11,17 @@ const pixabayClient = axios.create({
     image_type: 'photo',
     orientation: 'horizontal',
     safesearch: true,
-    per_page: 40,
+    per_page: 15,
   },
 });
 
-export function getImagesByQuery(query) {
-  return pixabayClient
-    .get('', {
-      params: {
-        q: query,
-      },
-    })
-    .then(response => response.data);
+export async function getImagesByQuery(query, page = 1) {
+  const { data } = await pixabayClient.get('', {
+    params: {
+      q: query,
+      page,
+    },
+  });
+
+  return data;
 }

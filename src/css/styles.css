@@ -91,6 +91,29 @@ body {
   list-style: none;
 }
 
+.load-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 32px auto 0;
+  padding: 14px 40px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4e75ff 0%, #4361ee 100%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+}
+
+.load-more:hover,
+.load-more:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(76, 117, 255, 0.4);
+}
+
 .gallery-item {
   background: #111321;
   border-radius: 16px;
@@ -125,9 +148,8 @@ body {
   padding: 16px 20px 20px;
   gap: 12px;
   color: #f5f5ff;
-  text-transform: uppercase;
   font-size: 12px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
 }
 
 .gallery-meta span {
@@ -137,13 +159,16 @@ body {
 }
 
 .gallery-meta b {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   color: #fff;
+  text-transform: capitalize;
+  letter-spacing: normal;
+  white-space: nowrap;
 }
 
 .loader {
-  margin: 0 auto 40px;
+  margin: 16px auto 40px;
   width: 90px;
   height: 24px;
   display: flex;
